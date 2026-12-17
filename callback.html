@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login complete - Slide Poster</title><link rel="stylesheet" href="style.css">
+<style>#code{font-family:monospace;font-size:1rem;width:100%;padding:8px;box-sizing:border-box}</style></head>
+<body>
+<h1>Slide Poster</h1>
+<div id="ok" hidden>
+<p>TikTok login is complete. Copy the code below and paste it into the Slide Poster tool.</p>
+<p>TikTok のログインが完了しました。下のコードをコピーして、ツールに貼り付けてください（コードは数分で無効になります）。</p>
+<input id="code" readonly onclick="this.select()">
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('code').value)">Copy / コピー</button></p>
+</div>
+<div id="ng" hidden><p>Login was not completed. / ログインできませんでした: <span id="err"></span></p></div>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+  // The authorization code stays in this browser only; this page sends nothing anywhere.
+  const q = new URLSearchParams(location.search);
+  if (q.get('code')) {
+    document.getElementById('code').value = q.get('code') + (q.get('state') ? ' ' + q.get('state') : '');
+    document.getElementById('ok').hidden = false;
+  } else {
+    document.getElementById('err').textContent = q.get('error_description') || q.get('error') || 'no code';
+    document.getElementById('ng').hidden = false;
+  }
+</script>
+</body>
+</html>
